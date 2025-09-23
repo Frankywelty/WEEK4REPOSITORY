@@ -7,10 +7,9 @@ public class AcornSpawner : MonoBehaviour
     public GameObject acornPrefab;
 
     //spawn area
+    public float fixedY = 10f;
     public Vector2 xRange = new Vector2(-5f, 5f);
-    public Vector2 yRange = new Vector2(1f, 3f);
-    public float minZ = 10f; //spawn only abouve this Z
-    public float zSpawnRange = 5f; //How far above min Z allowed to spawn
+    public Vector2 zRange = new Vector2(10f, 20f);
 
     //spawn timing
     public float spawnInterval = 2f;
@@ -35,11 +34,10 @@ public class AcornSpawner : MonoBehaviour
     void SpawnAcorn()
     {
         float randomX = Random.Range(xRange.x, xRange.y);
-        float randomY = Random.Range(yRange.x, yRange.y);
-        float randomZ = Random.Range(minZ, minZ + zSpawnRange);
+        float randomZ = Random.Range(zRange.x, zRange.y);
 
         //create the spawn position vector
-        Vector3 spawnPosition = new Vector3(randomX, randomY, randomZ);
+        Vector3 spawnPosition = new Vector3(randomX, fixedY, randomZ);
 
         //Spawn the acorn at the calculated position
         Instantiate(acornPrefab, spawnPosition, Quaternion.identity);
